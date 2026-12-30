@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Keyboard travel test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16191d;color:#eee;font:600 18px Arial}
+main{max-width:760px;padding:40px}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+header{font:600 15px Consolas,monospace;letter-spacing:2px;color:#b0b9c4}
+output{font:bold 28px Consolas,monospace;letter-spacing:0;color:#fdd775}
+section{position:relative;height:88px;margin:28px 0;background:repeating-linear-gradient(90deg,#47505e 0 1px,transparent 1px 32px) bottom left / 100% 12px no-repeat,linear-gradient(transparent 31px,#48505c 31px 33px,transparent 33px)}
+#marker,i{position:absolute;width:64px;height:64px;left:32px;border-radius:7px;background:#f9ca52;display:grid;place-items:center;font-size:35px;color:#24221a}
+i{left:576px;border:2px dashed #f9ca52;background:none}
+kbd{font:16px Consolas;color:#b0b9c4}
+</style>
+<main>
+<header>INPUT TEST &nbsp; / &nbsp; X AXIS <output>0 px</output></header>
+<section><i></i><div id="marker">→</div></section>
+<footer><span>Press the right arrow</span><kbd>ArrowRight</kbd></footer>
+</main>
+<script>
+const marker = document.querySelector('#marker');
+addEventListener('keydown', event => {
+  if (event.key !== 'ArrowRight' || location.search === '?broken') return;
+  marker.style.transform = 'translateX(544px)';
+  document.querySelector('output').textContent = '544 px';
+  document.querySelector('footer span').textContent = 'Target reached';
+});
+</script>
+</html>
